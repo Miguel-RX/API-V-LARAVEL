@@ -27,11 +27,11 @@
             <td>{{ $user->id }}</td>
             <td>{{ $user->name }}</td>
             <td>{{ $user->lastname }}</td>
-            <td><a href="/user/edit"> Editar</a> | Eliminar</td>
+            <td><a href="/user/edit?id={{ $user->id }}"> Editar</a> | <a href="/user/delete?id={{ $user->id }}"> Eliminar</a></td>
         </tr>
         @endforeach
 
     </table>
-    <div class="btn-cursos"><a href="/curso" type="button" class="btn btn-outline-primary"> Cursos </a></div>
+    <div class="btn-cursos"><a href="user/create" type="button" class="btn btn-outline-primary"> Agregar </a></div>
 </body>
 </html>

@@ -8,6 +8,7 @@
     {
         public function index(): View{
             $cursos = DB::select("SELECT * FROM curso");
+            
             return view('curso', ['cursos' => $cursos]);
     }
 }
