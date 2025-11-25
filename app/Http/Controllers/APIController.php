@@ -3,31 +3,33 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Http;
+use GuzzleHttp\Client;  
 
 class ApiController extends Controller {
 
     public function traerDatos(){
-        $curl = curl_init();
 
-        curl_setopt_array($curl, array(
-        CURLOPT_URL => 'https://pokeapi.co/api/v2/pokemon/',
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_ENCODING => '',
-        CURLOPT_MAXREDIRS => 10,
-        CURLOPT_TIMEOUT => 0,
-        CURLOPT_FOLLOWLOCATION => true,
-        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-        CURLOPT_CUSTOMREQUEST => 'GET',
-        ));
 
-        $response = curl_exec($curl);
+        $client = new Client();
 
-        curl_close($curl);
+        // Traer los primeros 1000 Pokémon directamente
+        $response = $client->request('GET', 'https://pokeapi.co/api/v2/pokemon/');
+        $data = json_decode($response->getBody(), true);
 
-        $data = json_decode($response, true);
+        // Mapear nombre e imagen
+        $pokemones = collect($data['results'])->map(function ($pokemon) {
+            preg_match('/\/pokemon\/(\d+)\//', $pokemon['url'], $matches);
+            $id = $matches[1];
 
-        return view('welcome', ['pokemones' => $data['results']]);
-    }
+            return [
+                'name' => $pokemon['name'],
+                'image' => "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/{$id}.png"
+            ];
+        });
 
+        return view('welcome', compact('pokemones'));
+
+
+}
 }
 ?>

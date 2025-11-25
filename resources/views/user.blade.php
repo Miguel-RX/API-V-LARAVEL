@@ -33,5 +33,6 @@
 
     </table>
     <div class="btn-cursos"><a href="user/create" type="button" class="btn btn-outline-primary"> Agregar </a></div>
+
 </body>
 </html>

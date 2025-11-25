@@ -10,14 +10,27 @@
     <title> .: Pokemones :.</title>
 </head>
 <body>
-    @foreach ($pokemones as $p)
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
         <tr>
-            <td>{{ $p['name'] }}</td>
+            <th>Nombre del Pokémon</th>
+            <th>Imagen</th>
         </tr>
+    </thead>
 
-        <!--<img src="https://img.pokemondb.net/sprites/home/normal/{{ $p['name']}}.png" width="120">-->
+    <tbody>
+        @foreach($pokemones as $p)
+            <tr>
+                <td class="fw-bold">{{ ucfirst($p['name']) }}</td>
+                
+                <td>
+                    <img src="{{ $p['image'] }}" width="200" height="200" alt="{{ $p['name'] }}">
+                </td>
+            </tr>
+        @endforeach
+    </tbody>
+</table>
 
-    </div>
-    @endforeach
 </body>
 </html>
